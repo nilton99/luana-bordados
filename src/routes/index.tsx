@@ -109,7 +109,7 @@ function Index() {
 
       <footer className="border-t border-border py-10">
         <div className="container-site flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
-          <Logo />
+          <Logo className="h-16" />
           <nav className="flex gap-6 text-sm text-muted-foreground" aria-label="Rodapé">
             <a href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
           </nav>

@@ -1,9 +1,11 @@
 // Contatos e catálogo. Para trocar uma foto, coloque o arquivo em public/images/produtos/
 // e preencha "imagem" com o caminho (ex.: "/images/produtos/toalha-banho.jpg").
+import logoAsset from "@/assets/logo.png.asset.json";
+
 export const WHATSAPP_NUMERO = "5588993185348";
 export const WHATSAPP_EXIBICAO = "+55 88 99318-5348";
 export const INSTAGRAM_URL = "https://www.instagram.com/lu.bordados/";
-export const LOGO_SRC: string | null = null; // ex.: "/images/logo.png"
+export const LOGO_SRC: string = logoAsset.url;
 
 export const whatsappLink = (mensagem?: string) =>
   `https://wa.me/${WHATSAPP_NUMERO}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ""}`;
