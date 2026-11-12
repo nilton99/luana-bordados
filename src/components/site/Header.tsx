@@ -14,7 +14,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="container-site flex h-16 items-center justify-between">
-        <a href="#inicio" aria-label="Luana Bordados — início"><Logo className="h-14" /></a>
+        <a href="#inicio" aria-label="Luana Bordados — início"><Logo className="h-12" /></a>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
           {LINKS.map((l) => <a key={l.href} href={l.href} className="text-sm text-foreground/80 hover:text-primary">{l.label}</a>)}
           <a href={whatsappLink("Olá, Luana! Gostaria de fazer uma encomenda.")} target="_blank" rel="noopener noreferrer" className="btn-primary">Faça sua encomenda</a>
