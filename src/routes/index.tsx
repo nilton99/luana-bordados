@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Catalog } from "@/components/site/Catalog";
+import { WorkVideos } from "@/components/site/WorkVideos";
 import { Logo } from "@/components/site/Logo";
 import { PhotoPlaceholder } from "@/components/site/PhotoPlaceholder";
 import { InstagramIcon, WhatsAppIcon } from "@/components/site/Icons";
-import { INSTAGRAM_URL, WHATSAPP_EXIBICAO, whatsappLink } from "@/data/site";
+import { INSTAGRAM_URL, INSTAGRAM_USUARIO, WHATSAPP_EXIBICAO, whatsappLink } from "@/data/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -75,6 +76,7 @@ function Index() {
         </section>
 
         <Catalog />
+        <WorkVideos />
 
         <section className="section">
           <div className="container-site rounded-[2rem] bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
@@ -88,8 +90,8 @@ function Index() {
           <div className="container-site flex flex-col items-center gap-4 text-center">
             <InstagramIcon className="h-8 w-8 text-primary" />
             <h2 className="section-title">Acompanhe os trabalhos no Instagram</h2>
-            <p className="max-w-md text-muted-foreground">Novidades, bastidores e encomendas recém-finalizadas em @lu.bordados.</p>
-            <a href={INSTAGRAM_URL} {...ext} className="btn-outline">Seguir @lu.bordados</a>
+            <p className="max-w-md text-muted-foreground">Novidades, bastidores e encomendas recém-finalizadas em {INSTAGRAM_USUARIO}.</p>
+            <a href={INSTAGRAM_URL} {...ext} className="btn-outline">Seguir {INSTAGRAM_USUARIO}</a>
           </div>
         </section>
 
