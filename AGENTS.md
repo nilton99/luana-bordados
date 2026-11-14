@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep product media and contacts in the shared catalog data, with filename classification isolated in a browser-safe helper, so filters and imports stay consistent.
+- Use the shared product gallery for enlarged original photos and separate small thumbnails for new catalog images, preserving source detail without slowing the grid.
+- Serve submitted work videos through CDN pointers and native visitor-initiated video controls to avoid autoplay and unnecessary initial downloads.
