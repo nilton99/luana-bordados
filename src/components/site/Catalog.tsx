@@ -31,7 +31,7 @@ export function Catalog() {
         <div className="mt-8 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Filtrar por categoria">
           {CATEGORIAS.map((c) => (
             <Button variant="ghost" key={c.id} role="tab" aria-selected={filtro === c.id} onClick={() => setFiltro(c.id)}
-              className={`chip h-auto ${filtro === c.id ? "chip-active" : ""}`}>{c.nome}</Button>
+              className={`chip h-auto rounded-full px-5 py-2 ${filtro === c.id ? "chip-active hover:bg-primary hover:text-primary-foreground" : "hover:bg-card"}`}>{c.nome}</Button>
           ))}
         </div>
         {tradicionais.length > 0 && renderProdutos(tradicionais)}
