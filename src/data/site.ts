@@ -40,6 +40,7 @@ import vela from "@/assets/trabalhos/vela-batizado.jpg.asset.json";
 import velaMini from "@/assets/trabalhos/vela-batizado-mini.webp.asset.json";
 import anjo from "@/assets/trabalhos/toalha-batizado-anjo.jpg.asset.json";
 import anjoMini from "@/assets/trabalhos/toalha-batizado-anjo-mini.webp.asset.json";
+import luanaAtelie from "@/assets/sobre/luana-atelie.jpeg.asset.json";
 
 export const WHATSAPP_NUMERO = "5588993185348";
 export const WHATSAPP_EXIBICAO = "+55 88 99318-5348";
@@ -47,6 +48,7 @@ export const INSTAGRAM_URL = "https://www.instagram.com/luana.bordados_/";
 export const INSTAGRAM_USUARIO = "@luana.bordados_";
 export const LOGO_SRC: string = logoAsset.url;
 export const FOTO_INICIO = { src: anjoMini.url, alt: "Toalha de batizado com anjinho, nome João Lucas e bordado dourado" };
+export const FOTO_SOBRE = { src: luanaAtelie.url, alt: "Luana sorrindo ao lado da máquina de bordar Brother PE810L no ateliê, com bastidores de linha e uma peça em bordado" };
 
 export const whatsappLink = (mensagem?: string) =>
   `https://wa.me/${WHATSAPP_NUMERO}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ""}`;
