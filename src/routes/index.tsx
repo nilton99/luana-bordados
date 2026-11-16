@@ -5,7 +5,7 @@ import { WorkVideos } from "@/components/site/WorkVideos";
 import { Logo } from "@/components/site/Logo";
 import { PhotoPlaceholder } from "@/components/site/PhotoPlaceholder";
 import { InstagramIcon, WhatsAppIcon } from "@/components/site/Icons";
-import { INSTAGRAM_URL, INSTAGRAM_USUARIO, WHATSAPP_EXIBICAO, whatsappLink } from "@/data/site";
+import { FOTO_INICIO, INSTAGRAM_URL, INSTAGRAM_USUARIO, WHATSAPP_EXIBICAO, whatsappLink } from "@/data/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,7 +44,7 @@ function Index() {
             </div>
             <div className="relative">
               <div className="aspect-[4/5] overflow-hidden rounded-t-full border border-border shadow-soft">
-                <PhotoPlaceholder src={null} alt="Peça bordada por Luana" />
+                <PhotoPlaceholder src={FOTO_INICIO.src} alt={FOTO_INICIO.alt} className="object-contain" />
               </div>
               <div className="absolute -bottom-6 -left-4 rounded-2xl bg-card p-5 shadow-soft sm:-left-8">
                 <p className="font-display text-5xl text-primary">10</p>
