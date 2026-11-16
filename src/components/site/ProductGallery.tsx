@@ -23,7 +23,7 @@ export function ProductGallery({ produto }: { produto: Produto }) {
   return (
     <>
       <Button variant="ghost" className="relative block h-auto w-full overflow-hidden rounded-none p-0 aspect-[4/3]" aria-label={`Ampliar fotos de ${produto.nome}`} onClick={() => { setIndice(0); setOpen(true); }} disabled={!fotos.length}>
-        <PhotoPlaceholder src={produto.miniatura ?? produto.imagem} alt={produto.nome} />
+        <PhotoPlaceholder src={produto.miniatura ?? produto.imagem} alt={produto.nome} className={produto.enquadramento === "contain" ? "object-contain" : ""} />
         <span className="absolute right-3 bottom-3 flex items-center gap-2 rounded-full bg-background/90 px-3 py-2 text-xs text-primary"><ZoomIn />{fotos.length > 1 && <span>{fotos.length} fotos</span>}</span>
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>

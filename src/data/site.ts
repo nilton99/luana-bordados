@@ -28,12 +28,25 @@ import uniformesMini from "@/assets/trabalhos/uniformes-fonoaudiologia-mini.webp
 import toalhasMaria from "@/assets/trabalhos/toalhas-maria-eduarda.jpg.asset.json";
 import toalhasMariaMini from "@/assets/trabalhos/toalhas-maria-eduarda-mini.webp.asset.json";
 import { categoriaDaFoto } from "./catalog-import";
+import farmacia from "@/assets/trabalhos/uniformes-farmacia.jpg.asset.json";
+import farmaciaMini from "@/assets/trabalhos/uniformes-farmacia-mini.webp.asset.json";
+import iniciais from "@/assets/trabalhos/roupa-bebe-iniciais.jpg.asset.json";
+import iniciaisMini from "@/assets/trabalhos/roupa-bebe-iniciais-mini.webp.asset.json";
+import leao from "@/assets/trabalhos/roupa-bebe-leao.jpg.asset.json";
+import leaoMini from "@/assets/trabalhos/roupa-bebe-leao-mini.webp.asset.json";
+import abelhas from "@/assets/trabalhos/roupa-bebe-abelhas.jpg.asset.json";
+import abelhasMini from "@/assets/trabalhos/roupa-bebe-abelhas-mini.webp.asset.json";
+import vela from "@/assets/trabalhos/vela-batizado.jpg.asset.json";
+import velaMini from "@/assets/trabalhos/vela-batizado-mini.webp.asset.json";
+import anjo from "@/assets/trabalhos/toalha-batizado-anjo.jpg.asset.json";
+import anjoMini from "@/assets/trabalhos/toalha-batizado-anjo-mini.webp.asset.json";
 
 export const WHATSAPP_NUMERO = "5588993185348";
 export const WHATSAPP_EXIBICAO = "+55 88 99318-5348";
 export const INSTAGRAM_URL = "https://www.instagram.com/luana.bordados_/";
 export const INSTAGRAM_USUARIO = "@luana.bordados_";
 export const LOGO_SRC: string = logoAsset.url;
+export const FOTO_INICIO = { src: anjoMini.url, alt: "Toalha de batizado com anjinho, nome João Lucas e bordado dourado" };
 
 export const whatsappLink = (mensagem?: string) =>
   `https://wa.me/${WHATSAPP_NUMERO}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ""}`;
@@ -51,7 +64,7 @@ export const CATEGORIAS: { id: Categoria | "todos"; nome: string }[] = [
 ];
 
 export type FotoProduto = { src: string; miniatura?: string; alt: string; arquivo?: string };
-export type Produto = { id: string; nome: string; descricao: string; categoria: Categoria; imagem: string | null; miniatura?: string; fotos?: FotoProduto[] };
+export type Produto = { id: string; nome: string; descricao: string; categoria: Categoria; imagem: string | null; miniatura?: string; fotos?: FotoProduto[]; enquadramento?: "contain" };
 
 const fotoEncantada = (arquivo: string, src: string, miniatura: string, alt: string): FotoProduto => ({ arquivo, src, miniatura, alt });
 const novasEncantadas: Produto[] = [
@@ -69,10 +82,17 @@ export const PRODUTOS: Produto[] = [
   { id: "fraldas-safari", nome: "Fraldas personalizadas", descricao: "Fraldas de pano com bordados de bichinhos e o nome do bebê.", categoria: "bebe", imagem: fraldasSafari.url },
   { id: "toalha-fralda", nome: "Toalha fralda", descricao: "Leve e prática, com bordado personalizado para o dia a dia.", categoria: "bebe", imagem: fraldaUrsinho.url },
   { id: "kit-fralda-naninha", nome: "Kit fralda + naninha", descricao: "Conjunto combinando fralda bordada e naninha de bichinho.", categoria: "bebe", imagem: kitFraldaNaninha.url },
-  { id: "toalha-batizado", nome: "Toalha de batizado", descricao: "Peça especial com bordado religioso para um dia abençoado.", categoria: "batizado", imagem: toalhaBatizadoNossaSenhora.url },
+  { id: "toalha-batizado", nome: "Toalha de batizado", descricao: "Peça especial com bordado religioso para um dia abençoado.", categoria: "batizado", imagem: toalhaBatizadoNossaSenhora.url, fotos: [{ src: toalhaBatizadoNossaSenhora.url, alt: "Toalha de batizado com Nossa Senhora" }, { src: anjo.url, miniatura: anjoMini.url, alt: "Toalha de batizado com anjinho e nome João Lucas", arquivo: "WhatsApp_Image_2026-11-12_at_16.47.58.jpeg" }] },
   { id: "toalha-batismo-floral", nome: "Toalha de batismo floral", descricao: "Bordado delicado com flores, laço e o nome do bebê.", categoria: "batizado", imagem: toalhaBatismoFlores.url },
   { id: "naninha-elefante", nome: "Naninha elefantinho", descricao: "Naninha de pelúcia com o nome bordado, para acalentar o sono.", categoria: "naninhas", imagem: naninhaElefante.url },
   { id: "naninha-flor", nome: "Naninha flor", descricao: "Naninha fofinha em formato de flor, com o nome bordado.", categoria: "naninhas", imagem: naninhaFlor.url },
   { id: "uniformes-fonoaudiologia", nome: "Uniformes de fonoaudiologia", descricao: "Bordados com nomes e identificação da profissão.", categoria: "profissionais", imagem: uniformes.url, miniatura: uniformesMini.url },
   ...novasEncantadas,
+  { id: "uniformes-farmacia", nome: "Uniformes com logotipo", descricao: "Peças brancas com logotipo bordado da Farmácia da Lapa.", categoria: "profissionais", imagem: farmacia.url, miniatura: farmaciaMini.url, enquadramento: "contain" },
+  { id: "roupas-bebe", nome: "Roupinhas bordadas", descricao: "Roupinhas com nomes, iniciais e detalhes bordados nas golas.", categoria: "bebe", imagem: abelhas.url, miniatura: abelhasMini.url, enquadramento: "contain", fotos: [
+    { src: abelhas.url, miniatura: abelhasMini.url, alt: "Roupinha cinza com nome Álvaro e abelhas bordadas", arquivo: "WhatsApp_Image_2026-11-13_at_09.22.02.jpeg" },
+    { src: iniciais.url, miniatura: iniciaisMini.url, alt: "Gola branca com iniciais BD e bordado dourado", arquivo: "WhatsApp_Image_2026-11-13_at_09.22.02_1.jpeg" },
+    { src: leao.url, miniatura: leaoMini.url, alt: "Roupinha verde com nome Gabriel Filho e leão bordado", arquivo: "WhatsApp_Image_2026-11-13_at_09.22.02_2.jpeg" },
+  ] },
+  { id: "vela-batizado", nome: "Vela de batizado", descricao: "Vela com laço branco, cruz e inicial bordadas nas fitas.", categoria: "batizado", imagem: vela.url, miniatura: velaMini.url, enquadramento: "contain" },
 ];
