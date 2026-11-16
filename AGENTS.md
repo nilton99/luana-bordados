@@ -30,5 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep product media and contacts in the shared catalog data, with filename classification isolated in a browser-safe helper, so filters and imports stay consistent.
-- Use the shared product gallery for enlarged original photos and separate small thumbnails for new catalog images, preserving source detail without slowing the grid.
+- Use the shared product gallery for enlarged originals, separate small thumbnails, and optional contain framing for media whose details would be cropped, preserving detail without slowing the grid.
 - Serve submitted work videos through CDN pointers and native visitor-initiated video controls to avoid autoplay and unnecessary initial downloads.
