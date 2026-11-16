@@ -5,7 +5,7 @@ import { WorkVideos } from "@/components/site/WorkVideos";
 import { Logo } from "@/components/site/Logo";
 import { PhotoPlaceholder } from "@/components/site/PhotoPlaceholder";
 import { InstagramIcon, WhatsAppIcon } from "@/components/site/Icons";
-import { FOTO_INICIO, INSTAGRAM_URL, INSTAGRAM_USUARIO, WHATSAPP_EXIBICAO, whatsappLink } from "@/data/site";
+import { FOTO_INICIO, FOTO_SOBRE, INSTAGRAM_URL, INSTAGRAM_USUARIO, WHATSAPP_EXIBICAO, whatsappLink } from "@/data/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -56,8 +56,8 @@ function Index() {
 
         <section id="sobre" className="section">
           <div className="container-site grid gap-12 md:grid-cols-[1fr_1.2fr] md:items-center">
-            <div className="aspect-square overflow-hidden rounded-[2rem] border border-border">
-              <PhotoPlaceholder src={null} alt="Luana bordando" />
+            <div className="aspect-[4/3] overflow-hidden rounded-[2rem] border border-border shadow-soft">
+              <PhotoPlaceholder src={FOTO_SOBRE.src} alt={FOTO_SOBRE.alt} className="object-left" />
             </div>
             <div>
               <p className="eyebrow">Sobre a Luana</p>
