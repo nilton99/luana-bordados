@@ -30,5 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep product media and contacts in the shared catalog data, with filename classification isolated in a browser-safe helper, so filters and imports stay consistent.
-- Use the shared product gallery for enlarged originals, separate small thumbnails, and optional contain framing for media whose details would be cropped, preserving detail without slowing the grid.
-- Serve submitted work videos through CDN pointers and native visitor-initiated video controls to avoid autoplay and unnecessary initial downloads.
+- Use the shared product gallery and browser-safe media adapter for ordered photo/video collections with stable model identifiers; retain existing category IDs when renaming labels so future catalog persistence can migrate without losing associations.
+- Use react-zoom-pan-pinch for image zoom/pan and single-pointer swipes only at base zoom, preserving pinch and cursor anchoring.
+- Serve submitted work videos through CDN pointers and native visitor-initiated video controls; share work-video data with product collections and pause other players on playback or gallery transitions to prevent simultaneous audio.

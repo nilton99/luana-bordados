@@ -1,4 +1,9 @@
-# Atualização do site
+# Atualização do catálogo
+- [ ] Renomear categoria para Toalhas Infantis em toda a experiência.
+- [ ] Integrar nove fotografias sem duplicações e remover apenas o primeiro vídeo exibido.
+- [ ] Integrar os seis novos retratos de peças e quatro vídeos recebidos durante a atualização.
+- [ ] Criar galerias completas com zoom, tela cheia, gestos e encomenda por modelo.
+- [ ] Validar cards, filtros, mídias e comportamento móvel e desktop.
 - [x] Integrar novos anexos sem duplicar materiais já recebidos.
 - [x] Preencher foto inicial e informar ausência de foto de Luana bordando.
 - [x] Conferir Instagram publicado e validar galerias e vídeos.
