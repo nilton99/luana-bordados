@@ -77,7 +77,7 @@ export function ProductGallery({ produto }: { produto: Produto }) {
       </div>
     </Button>
     <Dialog open={open} onOpenChange={fechar}>
-      <DialogContent ref={conteudo} className={`product-gallery ${expanded ? "h-dvh w-screen max-w-none rounded-none" : "w-[calc(100%-1rem)] max-w-4xl max-h-[94dvh]"} overflow-y-auto p-3 sm:p-5`}>
+      <DialogContent ref={conteudo} onOpenAutoFocus={(event) => { event.preventDefault(); conteudo.current?.focus({ preventScroll: true }); }} className={`product-gallery flex flex-col [&>*]:shrink-0 ${expanded ? "h-dvh w-screen max-w-none rounded-none" : "w-[calc(100%-1rem)] max-w-4xl max-h-[94dvh]"} overflow-y-auto p-3 sm:p-5`}>
         <div className="pr-8"><DialogTitle className="font-display text-2xl">{produto.nome}</DialogTitle><DialogDescription>{midia?.alt}</DialogDescription></div>
         {midia && <>
           <div className={`relative flex w-full items-center justify-center overflow-hidden bg-secondary/40 ${expanded ? "h-[60dvh]" : "h-[45dvh] sm:h-[50dvh]"}`} onTouchStart={(event) => { const t = event.touches[0]; toque.current = event.touches.length === 1 && t ? { x: t.clientX, y: t.clientY } : null; }} onTouchEnd={(event) => {

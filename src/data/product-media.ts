@@ -6,7 +6,7 @@ export type MidiaProduto = (FotoProduto & { id: string; tipo: "foto" }) | VideoP
 export function midiasDoProduto(produto: Produto): MidiaProduto[] {
   const fotos = produto.fotos ?? (produto.imagem ? [{ src: produto.imagem, alt: produto.nome, ...(produto.miniatura ? { miniatura: produto.miniatura } : {}) }] : []);
   const midias: MidiaProduto[] = [
-    ...fotos.map((foto, i) => ({ ...foto, id: `${produto.id}-foto-${i + 1}`, tipo: "foto" as const })),
+    ...fotos.map((foto) => ({ ...foto, id: `${produto.id}-${foto.arquivo ?? foto.src.split("/").at(-1) ?? "foto"}`, tipo: "foto" as const })),
     ...(produto.videos ?? []),
   ];
   return midias.filter((item, i) => midias.findIndex((outro) => outro.src === item.src) === i);
