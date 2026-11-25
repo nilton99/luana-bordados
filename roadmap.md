@@ -1,4 +1,10 @@
 # Atualização do catálogo
+- [ ] Prioridade 1: migrar catálogo e conteúdos para Lovable Cloud sem perdas.
+- [ ] Prioridade 1: autenticação e autorização administrativa (email inicial pendente).
+- [ ] Prioridade 1: biblioteca persistente, uploads, produtos e CMS.
+- [ ] Prioridade 1: galerias públicas alimentadas pelos conteúdos publicados.
+- [ ] Importar e classificar nove fotografias novas sem duplicações.
+- [ ] Validar segurança, persistência e administração em celular e computador.
 - [x] Renomear categoria para Toalhas Infantis em toda a experiência.
 - [x] Integrar nove fotografias sem duplicações e remover apenas o primeiro vídeo exibido.
 - [x] Integrar os seis novos retratos de peças e quatro vídeos recebidos durante a atualização.
