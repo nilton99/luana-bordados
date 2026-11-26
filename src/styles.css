@@ -77,6 +77,9 @@
 }
 
 :root {
+  --google-background: oklch(1 0 0);
+  --google-border: oklch(0.57 0.005 150);
+  --google-foreground: oklch(0.24 0 0);
   --radius: 0.75rem;
   --background: oklch(0.985 0.008 75);
   --foreground: oklch(0.32 0.03 45);
@@ -113,6 +116,7 @@
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+.google-sign-in { background: var(--google-background); border-color: var(--google-border); color: var(--google-foreground); }
 body { font-family: var(--font-sans); }
 
 .product-gallery:fullscreen { inset: 0; margin: 0; transform: none; width: 100vw; max-width: none; height: 100dvh; max-height: none; border-radius: 0; }

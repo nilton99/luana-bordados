@@ -1,0 +1,2 @@
+DROP POLICY public_storage_read ON storage.objects;
+CREATE POLICY published_storage_read ON storage.objects FOR SELECT TO anon USING(bucket_id='bordados-media' AND EXISTS(SELECT 1 FROM public.media_library m WHERE m.storage_path=name AND m.published));
