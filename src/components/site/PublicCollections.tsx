@@ -20,6 +20,6 @@ export function PublicCollections({media,kind,title}:{media:Media;kind:'foto'|'v
    {current && (kind==='video'?<video key={current.id} src={current.url} poster={current.thumbnail ?? undefined} controls playsInline preload="none" onPlay={e=>pausarOutrosVideos(e.currentTarget)} className="h-[60dvh] w-full object-contain"/>:<TransformWrapper key={current.id} minScale={1} maxScale={5}><TransformComponent wrapperClass="!w-full" contentClass="!w-full"><img src={current.url} alt={current.alt} className="h-[60dvh] w-full object-contain"/></TransformComponent></TransformWrapper>)}
    <div className="flex items-center justify-between"><Button variant="outline" size="icon" aria-label="Foto anterior" disabled={selected===0} onClick={()=>setSelected(i=>Math.max(0,(i??0)-1))}><ChevronLeft/></Button><span>{selected===null?0:selected+1} / {list.length}</span><Button variant="outline" size="icon" aria-label="Foto seguinte" disabled={selected===list.length-1} onClick={()=>setSelected(i=>Math.min(list.length-1,(i??0)+1))}><ChevronRight/></Button></div>
    <Button asChild><a href={whatsappLink(`Olá, Luana! Gostaria de um orçamento para ${current?.title}.`)} target="_blank" rel="noopener noreferrer">Solicitar orçamento</a></Button>
-  </Dialog>
+  </DialogContent></Dialog>
  </div></section>;
 }

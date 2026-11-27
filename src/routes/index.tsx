@@ -1,13 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { catalogQuery } from '@/lib/cms-query';
+import { PublicCollections } from '@/components/site/PublicCollections';
 import { Header } from "@/components/site/Header";
 import { Catalog } from "@/components/site/Catalog";
-import { WorkVideos } from "@/components/site/WorkVideos";
 import { Logo } from "@/components/site/Logo";
 import { PhotoPlaceholder } from "@/components/site/PhotoPlaceholder";
 import { InstagramIcon, WhatsAppIcon } from "@/components/site/Icons";
 import { FOTO_INICIO, FOTO_SOBRE, INSTAGRAM_URL, INSTAGRAM_USUARIO, WHATSAPP_EXIBICAO, whatsappLink } from "@/data/site";
 
 export const Route = createFileRoute("/")({
+  loader: ({context}) => context.queryClient.ensureQueryData(catalogQuery),
   head: () => ({
     meta: [
       { title: "Luana Bordados — Bordados artesanais personalizados" },
@@ -25,18 +28,25 @@ const WA = whatsappLink("Olá, Luana! Gostaria de fazer uma encomenda.");
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 function Index() {
+  const { data } = useSuspenseQuery(catalogQuery);
+  const inicio = data.contents.find(c => c.id === 'inicio');
+  const sobre = data.contents.find(c => c.id === 'sobre');
+  const catalogo = data.contents.find(c => c.id === 'produtos');
+  const galeria = data.contents.find(c => c.id === 'galeria');
+  const videos = data.contents.find(c => c.id === 'videos');
+  const contato = data.contents.find(c => c.id === 'contato');
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        <section id="inicio" className="section overflow-hidden">
+        {inicio && <section id="inicio" className="section overflow-hidden">
           <div className="container-site grid items-center gap-12 md:grid-cols-2">
             <div>
               <p className="eyebrow">Artesanato personalizado</p>
               <h1 className="font-display text-5xl leading-[1.05] text-foreground sm:text-6xl">
-                Feito à mão, com <em className="text-primary">carinho</em> em cada detalhe.
+                {inicio.title}
               </h1>
-              <p className="mt-6 max-w-md text-lg text-muted-foreground">Peças personalizadas que transformam momentos especiais em lembranças inesquecíveis.</p>
+              <p className="mt-6 max-w-md text-lg text-muted-foreground">{inicio.body}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#produtos" className="btn-primary">Conheça os produtos</a>
                 <a href={WA} {...ext} className="btn-outline"><WhatsAppIcon className="h-4 w-4" /> Falar pelo WhatsApp</a>
@@ -44,7 +54,7 @@ function Index() {
             </div>
             <div className="relative">
               <div className="aspect-[4/5] overflow-hidden rounded-t-full border border-border shadow-soft">
-                <PhotoPlaceholder src={FOTO_INICIO.src} alt={FOTO_INICIO.alt} className="object-contain" />
+                 <PhotoPlaceholder src={inicio.image_url ?? FOTO_INICIO.src} alt={FOTO_INICIO.alt} className="object-contain" />
               </div>
               <div className="absolute -bottom-6 -left-4 rounded-2xl bg-card p-5 shadow-soft sm:-left-8">
                 <p className="font-display text-5xl text-primary">10</p>
@@ -52,17 +62,17 @@ function Index() {
               </div>
             </div>
           </div>
-        </section>
+        </section>}
 
-        <section id="sobre" className="section">
+        {sobre && <section id="sobre" className="section">
           <div className="container-site grid gap-12 md:grid-cols-[1fr_1.2fr] md:items-center">
             <div className="aspect-[4/3] overflow-hidden rounded-[2rem] border border-border shadow-soft">
-              <PhotoPlaceholder src={FOTO_SOBRE.src} alt={FOTO_SOBRE.alt} className="object-left" />
+              <PhotoPlaceholder src={sobre.image_url ?? FOTO_SOBRE.src} alt={FOTO_SOBRE.alt} className="object-left" />
             </div>
             <div>
               <p className="eyebrow">Sobre a Luana</p>
-              <h2 className="section-title">Uma década bordando histórias</h2>
-              <p className="mt-5 text-lg text-muted-foreground">Há 10 anos, Luana transforma tecidos em peças especiais. Cada trabalho é produzido artesanalmente, com dedicação, cuidado e carinho em cada detalhe.</p>
+               <h2 className="section-title">{sobre.title}</h2>
+               <p className="mt-5 text-lg text-muted-foreground">{sobre.body}</p>
               <ul className="mt-8 grid gap-4 sm:grid-cols-3">
                 {[["Artesanal", "Cada peça feita à mão, uma a uma."], ["Experiência", "10 anos de técnica e cuidado."], ["Personalizado", "Nomes, cores e detalhes do seu jeito."]].map(([t, d]) => (
                   <li key={t} className="rounded-2xl border border-border bg-card p-4">
@@ -73,10 +83,11 @@ function Index() {
               </ul>
             </div>
           </div>
-        </section>
+        </section>}
 
-        <Catalog />
-        <WorkVideos />
+        {catalogo && <Catalog produtos={data.products} title={catalogo.title} description={catalogo.body} />}
+        {galeria && <PublicCollections media={data.media} kind="foto" title={galeria.title} />}
+        {videos && <PublicCollections media={data.media} kind="video" title={videos.title} />}
 
         <section className="section">
           <div className="container-site rounded-[2rem] bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
@@ -95,18 +106,18 @@ function Index() {
           </div>
         </section>
 
-        <section id="contato" className="section bg-secondary/50">
+        {contato && <section id="contato" className="section bg-secondary/50">
           <div className="container-site text-center">
             <p className="eyebrow">Contato</p>
-            <h2 className="section-title">Vamos criar algo especial para você?</h2>
-            <p className="mx-auto mt-4 max-w-md text-muted-foreground">Atendimento na localidade e cidades vizinhas.</p>
+             <h2 className="section-title">{contato.title}</h2>
+             <p className="mx-auto mt-4 max-w-md text-muted-foreground">{contato.body}</p>
             <a href={whatsappLink()} {...ext} className="mt-6 inline-block font-display text-3xl text-primary hover:underline">{WHATSAPP_EXIBICAO}</a>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <a href={WA} {...ext} className="btn-primary"><WhatsAppIcon className="h-4 w-4" /> Chamar no WhatsApp</a>
               <a href={INSTAGRAM_URL} {...ext} className="btn-outline"><InstagramIcon className="h-4 w-4" /> Instagram</a>
             </div>
           </div>
-        </section>
+        </section>}
       </main>
 
       <footer className="border-t border-border py-10">
