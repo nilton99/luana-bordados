@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS published_storage_read ON storage.objects;
