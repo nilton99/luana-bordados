@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CATEGORIAS, PRODUTOS, VIDEOS_TRABALHOS, type Produto } from "@/data/site";
-import { mensagemDoModelo, midiasDoProduto } from "@/data/product-media";
+import { midiasDoProduto } from "@/data/product-media";
 
 describe("Coleções de modelos", () => {
   it("mantém seis categorias sem duplicar a categoria renomeada", () => {
@@ -22,18 +22,11 @@ describe("Coleções de modelos", () => {
     if (!vela) throw new Error("Vela ausente");
     expect(midiasDoProduto(vela)).toHaveLength(1);
   });
-  it("agrupa nove fotos e dois vídeos de fraldas no mesmo produto", () => {
+  it("agrupa doze fotos (incluindo as da antiga biblioteca) e dois vídeos de fraldas no mesmo produto", () => {
     const fraldas = PRODUTOS.find((p) => p.id === "fraldas-safari");
     if (!fraldas) throw new Error("Fraldas ausentes");
-    expect(midiasDoProduto(fraldas).filter((m) => m.tipo === "foto")).toHaveLength(9);
+    expect(midiasDoProduto(fraldas).filter((m) => m.tipo === "foto")).toHaveLength(12);
     expect(midiasDoProduto(fraldas).filter((m) => m.tipo === "video")).toHaveLength(2);
-  });
-  it("identifica o modelo selecionado na encomenda", () => {
-    const produto = PRODUTOS.find((p) => p.id === "encantadas-capivara");
-    if (!produto) throw new Error("Produto ausente");
-    const midia = midiasDoProduto(produto)[0];
-    if (!midia) throw new Error("Modelo ausente");
-    expect(mensagemDoModelo(produto, midia, 0)).toBe(`Olá, Luana! Quero encomendar este modelo de Toalhinha de capivara — Toalhas Infantis. Modelo 1 (${midia.id}): Toalhinha com capivaras.`);
   });
   it("preserva identificadores ao reorganizar fotos e elimina URLs repetidas", () => {
     const produto: Produto = { id: "teste", nome: "Teste", descricao: "", categoria: "toalhas", imagem: null, fotos: [{ src: "/a.jpg", alt: "A" }, { src: "/b.jpg", alt: "B" }, { src: "/a.jpg", alt: "A" }] };

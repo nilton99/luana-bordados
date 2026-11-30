@@ -1,20 +1,9 @@
-# Atualização do catálogo
-- [ ] Prioridade 1: migrar catálogo e conteúdos para Lovable Cloud sem perdas.
-- [ ] Prioridade 1: autenticação e autorização administrativa para o email informado.
-- [ ] Prioridade 1: biblioteca persistente, uploads, produtos e CMS.
-- [ ] Prioridade 1: galerias públicas alimentadas pelos conteúdos publicados.
-- [ ] Importar e classificar nove fotografias novas sem duplicações.
-- [ ] Validar segurança, persistência e administração em celular e computador.
-- [x] Renomear categoria para Toalhas Infantis em toda a experiência.
-- [x] Integrar nove fotografias sem duplicações e remover apenas o primeiro vídeo exibido.
-- [x] Integrar os seis novos retratos de peças e quatro vídeos recebidos durante a atualização.
-- [x] Criar galerias completas com zoom, tela cheia, gestos e encomenda por modelo.
-- [x] Validar cards, filtros, mídias e comportamento móvel e desktop.
-- [x] Integrar novos anexos sem duplicar materiais já recebidos.
-- [x] Preencher foto inicial e informar ausência de foto de Luana bordando.
-- [x] Conferir Instagram publicado e validar galerias e vídeos.
-- [x] Preencher foto de Luana bordando — fotografia enviada pelo usuário.
-- [x] Atualizar Instagram e preservar WhatsApp.
-- [x] Importar oito fotos e vídeo original.
-- [x] Integrar Toalhas Encantadas e galerias ampliadas sem duplicações.
-- [x] Validar filtros, fotos, vídeo, contatos e telas móvel e desktop; o destino externo do Instagram foi bloqueado no navegador de teste.
+# Luana Bordados 2.0
+- [x] Migrar catálogo e mídias para arquivos estáticos (public/images, public/videos) sem perdas.
+- [x] Remover login, painel administrativo e dependência do banco no site.
+- [x] Redesign premium bordado: abertura, cabeçalho, catálogo, ocasiões, Sobre, Bastidores, Como encomendar, rodapé.
+- [x] WhatsApp inteligente, favoritos e sacola de orçamento.
+- [x] Links compartilháveis, sitemap, robots, dados estruturados.
+- [x] README de manutenção e testes.
+- [ ] Desativar Lovable Cloud (tabelas e arquivos antigos) — aguarda decisão do proprietário após backup.
+- [ ] Depoimentos — aguardam avaliações reais.

@@ -38,7 +38,13 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Jost", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-script: "Pinyon Script", cursive;
+  --color-sage: var(--sage);
+  --color-gold: var(--gold);
+  --color-linen: var(--linen);
+  --color-rose: var(--rose);
+  --color-walnut: var(--walnut);
   --color-whatsapp: var(--whatsapp);
   --shadow-soft: var(--shadow-soft);
   --color-background: var(--background);
@@ -76,65 +82,97 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+
 :root {
-  --google-background: oklch(1 0 0);
-  --google-border: oklch(0.57 0.005 150);
-  --google-foreground: oklch(0.24 0 0);
-  --radius: 0.75rem;
-  --background: oklch(0.985 0.008 75);
-  --foreground: oklch(0.32 0.03 45);
-  --card: oklch(0.995 0.004 75);
-  --card-foreground: oklch(0.32 0.03 45);
-  --popover: oklch(0.995 0.004 75);
-  --popover-foreground: oklch(0.32 0.03 45);
-  --primary: oklch(0.58 0.08 10);
+  --radius: 0.9rem;
+  /* Paleta: linho, rosé, rosa antigo, sálvia, marrom artesanal e dourado acetinado */
+  --linen: oklch(0.975 0.009 75);
+  --rose: oklch(0.88 0.03 45);
+  --sage: oklch(0.64 0.04 135);
+  --walnut: oklch(0.41 0.03 40);
+  --gold: oklch(0.76 0.09 80);
+  --background: var(--linen);
+  --foreground: oklch(0.36 0.03 40);
+  --card: oklch(0.99 0.006 75);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.99 0.006 75);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.56 0.07 12);
   --primary-foreground: oklch(0.99 0.005 75);
-  --secondary: oklch(0.94 0.02 70);
-  --secondary-foreground: oklch(0.32 0.03 45);
-  --muted: oklch(0.94 0.02 70);
-  --muted-foreground: oklch(0.5 0.03 45);
-  --accent: oklch(0.88 0.04 15);
-  --accent-foreground: oklch(0.45 0.05 40);
+  --secondary: oklch(0.94 0.018 60);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.94 0.018 60);
+  --muted-foreground: oklch(0.5 0.03 40);
+  --accent: var(--rose);
+  --accent-foreground: var(--walnut);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.88 0.025 60);
-  --input: oklch(0.88 0.025 60);
-  --ring: oklch(0.58 0.08 10);
-  --whatsapp: oklch(0.68 0.17 150);
-  --shadow-soft: 0 18px 40px -20px color-mix(in oklab, var(--foreground) 35%, transparent);
+  --border: oklch(0.87 0.025 55);
+  --input: oklch(0.87 0.025 55);
+  --ring: oklch(0.56 0.07 12);
+  --whatsapp: oklch(0.6 0.14 150);
+  --shadow-soft: 0 24px 50px -28px color-mix(in oklab, var(--walnut) 55%, transparent);
+  --shadow-relief: 0 1px 0 color-mix(in oklab, white 70%, transparent) inset, 0 2px 3px -1px color-mix(in oklab, var(--walnut) 35%, transparent), 0 18px 40px -24px color-mix(in oklab, var(--walnut) 50%, transparent);
+  --linen-texture:
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--walnut) 4%, transparent) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--walnut) 3.5%, transparent) 0 1px, transparent 1px 4px);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-  }
+  * { border-color: var(--color-border); }
+  body { background-color: var(--color-background); background-image: var(--linen-texture); color: var(--color-foreground); font-family: var(--font-sans); }
+  ::selection { background: var(--rose); color: var(--walnut); }
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-.google-sign-in { background: var(--google-background); border-color: var(--google-border); color: var(--google-foreground); }
-body { font-family: var(--font-sans); }
-
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .product-gallery:fullscreen { inset: 0; margin: 0; transform: none; width: 100vw; max-width: none; height: 100dvh; max-height: none; border-radius: 0; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-@utility container-site { margin-inline: auto; width: 100%; max-width: 72rem; padding-inline: 1.25rem; }
-@utility section { padding-block: 4.5rem; @media (min-width: 768px) { padding-block: 6.5rem; } }
-@utility eyebrow { margin-bottom: 0.75rem; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--primary); }
-@utility section-title { font-family: var(--font-display); font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.1; color: var(--foreground); }
-@utility btn-base { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 999px; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 500; transition: all .2s; }
-@utility btn-primary { @apply btn-base bg-primary text-primary-foreground hover:opacity-90; }
+@utility container-site { margin-inline: auto; width: 100%; max-width: 76rem; padding-inline: 1.25rem; }
+@utility section { position: relative; padding-block: 4.5rem; @media (min-width: 768px) { padding-block: 7rem; } }
+@utility eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--primary);
+  &::before { content: ""; width: 2rem; border-top: 1.5px dashed currentColor; } }
+@utility section-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.05; color: var(--walnut); text-wrap: balance; }
+@utility script { font-family: var(--font-script); font-weight: 400; color: var(--primary); }
+@utility btn-base { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 999px; padding: 0.85rem 1.6rem; font-size: 0.9rem; font-weight: 500; transition: transform .25s, box-shadow .25s, background-color .25s, color .25s; }
+@utility btn-primary { @apply btn-base bg-primary text-primary-foreground; box-shadow: var(--shadow-relief);
+  &::after { content: ""; position: absolute; inset: 4px; border-radius: inherit; border: 1px dashed color-mix(in oklab, var(--primary-foreground) 55%, transparent); pointer-events: none; }
+  &:hover { transform: translateY(-2px); } }
 @utility btn-outline { @apply btn-base border border-primary text-primary hover:bg-primary hover:text-primary-foreground; }
 @utility btn-light { @apply btn-base bg-background text-primary hover:bg-secondary; }
 @utility chip { @apply shrink-0 rounded-full border border-border bg-card px-5 py-2 text-sm text-foreground transition hover:border-primary; }
 @utility chip-active { @apply border-primary bg-primary text-primary-foreground; }
-@utility fab-whatsapp { @apply fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-primary-foreground shadow-soft transition hover:scale-105; }
-@utility stitch-pattern {
-  background-color: var(--secondary);
-  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--primary) 35%, transparent) 1.2px, transparent 0);
-  background-size: 18px 18px;
+@utility fab-whatsapp { @apply fixed right-5 bottom-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-primary-foreground shadow-soft transition hover:scale-105; }
+
+/* Pontos de costura: borda tracejada interna que imita o pesponto */
+@utility stitched { position: relative;
+  &::before { content: ""; position: absolute; inset: 7px; border-radius: calc(var(--radius) - 2px); border: 1.5px dashed color-mix(in oklab, var(--primary) 45%, transparent); pointer-events: none; z-index: 2; } }
+@utility linen { background-color: var(--card); background-image: var(--linen-texture); }
+@utility relief { box-shadow: var(--shadow-relief); }
+@utility stitch-pattern { background-color: var(--secondary); background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--primary) 35%, transparent) 1.2px, transparent 0); background-size: 18px 18px; }
+
+/* Bastidor de madeira com profundidade */
+@utility hoop { position: relative; border-radius: 999px; padding: clamp(10px, 2.2vw, 18px);
+  background: conic-gradient(from 200deg, oklch(0.62 0.07 60), oklch(0.74 0.07 70), oklch(0.58 0.07 55), oklch(0.72 0.08 68), oklch(0.6 0.07 58), oklch(0.62 0.07 60));
+  box-shadow: inset 0 2px 3px color-mix(in oklab, white 45%, transparent), inset 0 -3px 6px color-mix(in oklab, var(--walnut) 45%, transparent), 0 30px 60px -30px color-mix(in oklab, var(--walnut) 70%, transparent); }
+
+/* Card com inclinação 3D guiada pelo ponteiro (variáveis --rx/--ry) */
+@utility tilt { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0)); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; transform-style: preserve-3d;
+  &:hover { --ty: -6px; box-shadow: 0 34px 60px -30px color-mix(in oklab, var(--walnut) 65%, transparent); } }
+
+@keyframes float-soft { 0%,100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-10px) rotate(var(--r, 0deg)); } }
+@keyframes stitch-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@utility float-soft { animation: float-soft 7s ease-in-out infinite; }
+@utility rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Parallax leve via rolagem (somente navegadores compatíveis) */
+@supports (animation-timeline: scroll()) {
+  @keyframes drift { to { transform: translateY(var(--drift, -80px)); } }
+  .parallax { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .parallax { animation: none !important; }
 }

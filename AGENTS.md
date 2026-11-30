@@ -29,7 +29,12 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
+- The site is a fully static showcase: catalog data lives in TypeScript under src/data and media in public/images and public/videos, so it runs from a GitHub clone with no database, auth or server functions.
 - Keep product media and contacts in the shared catalog data, with filename classification isolated in a browser-safe helper, so filters and imports stay consistent.
-- Use the shared product gallery and browser-safe media adapter for ordered photo/video collections with stable model identifiers; retain existing category IDs when renaming labels so future catalog persistence can migrate without losing associations.
+- Use the shared product gallery and browser-safe media adapter for ordered photo/video collections with stable model identifiers; retain existing category IDs when renaming labels so links and codes stay stable.
+- Product codes derive from category order in PRODUTOS, so append new products at the end of the list.
+- Favorites and the quote bag persist only in localStorage; WhatsApp messages are built by pure functions in catalog-meta and opened via wa.me, never sent automatically.
+- Shareable model links use the index route search params (produto, modelo); the gallery open state is driven by the URL.
 - Use react-zoom-pan-pinch for image zoom/pan and single-pointer swipes only at base zoom, preserving pinch and cursor anchoring.
-- Serve submitted work videos through CDN pointers and native visitor-initiated video controls; share work-video data with product collections and pause other players on playback or gallery transitions to prevent simultaneous audio.
+- Videos use native visitor-initiated controls with preload none; pause other players on playback or gallery transitions to prevent simultaneous audio.
+- Decorative embroidery is CSS/SVG only (no 3D libraries) and must respect prefers-reduced-motion.

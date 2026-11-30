@@ -1,21 +1,21 @@
-import maria from '@/assets/novidades/fraldas-maria-cecilia.webp.asset.json';
-import ana from '@/assets/novidades/fraldas-ana-clara.webp.asset.json';
-import louise from '@/assets/novidades/fraldas-louise-maria.webp.asset.json';
-import dalapa from '@/assets/novidades/toalhas-dalapa.webp.asset.json';
-import sofia from '@/assets/novidades/toalhas-sofia.webp.asset.json';
-import stella from '@/assets/novidades/toalha-stella.webp.asset.json';
-import batizado from '@/assets/novidades/batizado-joao-lucas.webp.asset.json';
-import dupla from '@/assets/novidades/toalhas-madalena-lucia.webp.asset.json';
-import uniforme from '@/assets/novidades/uniformes-institucionais.webp.asset.json';
-import mariaMini from '@/assets/novidades/fraldas-maria-cecilia-mini.webp.asset.json';
-import anaMini from '@/assets/novidades/fraldas-ana-clara-mini.webp.asset.json';
-import louiseMini from '@/assets/novidades/fraldas-louise-maria-mini.webp.asset.json';
-import dalapaMini from '@/assets/novidades/toalhas-dalapa-mini.webp.asset.json';
-import sofiaMini from '@/assets/novidades/toalhas-sofia-mini.webp.asset.json';
-import stellaMini from '@/assets/novidades/toalha-stella-mini.webp.asset.json';
-import batizadoMini from '@/assets/novidades/batizado-joao-lucas-mini.webp.asset.json';
-import duplaMini from '@/assets/novidades/toalhas-madalena-lucia-mini.webp.asset.json';
-import uniformeMini from '@/assets/novidades/uniformes-institucionais-mini.webp.asset.json';
+const maria = { url: "/images/novidades/fraldas-maria-cecilia.webp" };
+const ana = { url: "/images/novidades/fraldas-ana-clara.webp" };
+const louise = { url: "/images/novidades/fraldas-louise-maria.webp" };
+const dalapa = { url: "/images/novidades/toalhas-dalapa.webp" };
+const sofia = { url: "/images/novidades/toalhas-sofia.webp" };
+const stella = { url: "/images/novidades/toalha-stella.webp" };
+const batizado = { url: "/images/novidades/batizado-joao-lucas.webp" };
+const dupla = { url: "/images/novidades/toalhas-madalena-lucia.webp" };
+const uniforme = { url: "/images/novidades/uniformes-institucionais.webp" };
+const mariaMini = { url: "/images/novidades/fraldas-maria-cecilia-mini.webp" };
+const anaMini = { url: "/images/novidades/fraldas-ana-clara-mini.webp" };
+const louiseMini = { url: "/images/novidades/fraldas-louise-maria-mini.webp" };
+const dalapaMini = { url: "/images/novidades/toalhas-dalapa-mini.webp" };
+const sofiaMini = { url: "/images/novidades/toalhas-sofia-mini.webp" };
+const stellaMini = { url: "/images/novidades/toalha-stella-mini.webp" };
+const batizadoMini = { url: "/images/novidades/batizado-joao-lucas-mini.webp" };
+const duplaMini = { url: "/images/novidades/toalhas-madalena-lucia-mini.webp" };
+const uniformeMini = { url: "/images/novidades/uniformes-institucionais-mini.webp" };
 
 export const FOTOS_NOVAS = [
   { produto: 'fraldas-safari', src: maria.url, miniatura: mariaMini.url, alt: 'Fraldas Maria Cecília com monograma floral rosa' },

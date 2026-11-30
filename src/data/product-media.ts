@@ -11,7 +11,3 @@ export function midiasDoProduto(produto: Produto): MidiaProduto[] {
   ];
   return midias.filter((item, i) => midias.findIndex((outro) => outro.src === item.src) === i);
 }
-
-export function mensagemDoModelo(produto: Produto, midia: MidiaProduto, indice: number) {
-  return `Olá, Luana! Quero encomendar este modelo de ${produto.nome}${produto.categoria === "encantadas" ? " — Toalhas Infantis" : ""}. Modelo ${indice + 1} (${midia.id}): ${midia.alt}.`;
-}
