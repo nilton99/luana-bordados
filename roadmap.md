@@ -5,5 +5,6 @@
 - [x] WhatsApp inteligente, favoritos e sacola de orçamento.
 - [x] Links compartilháveis, sitemap, robots, dados estruturados.
 - [x] README de manutenção e testes.
+- [ ] Incorporar e validar as nove fotografias enviadas em 02/12/2026 sem alterar o visual.
 - [ ] Desativar Lovable Cloud (tabelas e arquivos antigos) — aguarda decisão do proprietário após backup.
 - [ ] Depoimentos — aguardam avaliações reais.

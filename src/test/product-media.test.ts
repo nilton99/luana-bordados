@@ -22,11 +22,26 @@ describe("Coleções de modelos", () => {
     if (!vela) throw new Error("Vela ausente");
     expect(midiasDoProduto(vela).filter((m) => m.tipo === "foto")).toHaveLength(1);
   });
-  it("agrupa doze fotos (incluindo as da antiga biblioteca) e sete vídeos de fraldas no mesmo produto", () => {
+  it("agrupa quinze fotos (incluindo as da antiga biblioteca) e sete vídeos de fraldas no mesmo produto", () => {
     const fraldas = PRODUTOS.find((p) => p.id === "fraldas-safari");
     if (!fraldas) throw new Error("Fraldas ausentes");
-    expect(midiasDoProduto(fraldas).filter((m) => m.tipo === "foto")).toHaveLength(12);
+    expect(midiasDoProduto(fraldas).filter((m) => m.tipo === "foto")).toHaveLength(15);
     expect(midiasDoProduto(fraldas).filter((m) => m.tipo === "video")).toHaveLength(7);
+  });
+  it("incorpora as nove fotos enviadas em 02/12/2026 nos produtos correspondentes", () => {
+    const esperado: Record<string, string[]> = {
+      "toalha-banho": ["WhatsApp_Image_2026-11-24_at_00.32.54_1.jpeg"],
+      "jogo-toalhas": ["WhatsApp_Image_2026-11-24_at_00.32.54_2.jpeg"],
+      "fraldas-safari": ["WhatsApp_Image_2026-11-24_at_00.32.54.jpeg", "WhatsApp_Image_2026-11-30_at_19.29.23_1.jpeg", "WhatsApp_Image_2026-11-30_at_19.29.24_1.jpeg"],
+      "kit-fralda-naninha": ["WhatsApp_Image_2026-11-30_at_19.29.22.jpeg"],
+      "naninhas-girafinha": ["WhatsApp_Image_2026-11-30_at_19.29.23.jpeg", "WhatsApp_Image_2026-11-30_at_19.29.24.jpeg"],
+      "uniformes-fonoaudiologia": ["WhatsApp_Image_2026-12-02_at_16.38.51.jpeg"],
+    };
+    for (const [produtoId, arquivos] of Object.entries(esperado)) {
+      const produto = PRODUTOS.find((p) => p.id === produtoId);
+      expect(produto?.fotos?.map((f) => f.arquivo)).toEqual(expect.arrayContaining(arquivos));
+    }
+    expect(Object.values(esperado).flat()).toHaveLength(9);
   });
   it("preserva identificadores ao reorganizar fotos e elimina URLs repetidas", () => {
     const produto: Produto = { id: "teste", nome: "Teste", descricao: "", categoria: "toalhas", imagem: null, fotos: [{ src: "/a.jpg", alt: "A" }, { src: "/b.jpg", alt: "B" }, { src: "/a.jpg", alt: "A" }] };
