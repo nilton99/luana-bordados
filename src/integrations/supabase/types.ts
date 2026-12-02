@@ -19,16 +19,17 @@ export type Database = {
           category: string
           id: string
           name: string
-          payload: Json
+          payload: NonNullable<Json>
           position: number
           published: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           id: string
           name: string
-          payload?: Json
+          payload?: NonNullable<Json>
           position?: number
           published?: boolean
           updated_at?: string
@@ -37,7 +38,7 @@ export type Database = {
           category?: string
           id?: string
           name?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           position?: number
           published?: boolean
           updated_at?: string
@@ -60,6 +61,7 @@ export type Database = {
           title: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           alt?: string
           bytes?: number
@@ -102,6 +104,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           id: string
@@ -128,6 +131,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
