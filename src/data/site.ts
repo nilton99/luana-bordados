@@ -151,7 +151,26 @@ const VIDEOS_FRALDAS: VideoProduto[] = [
 export const VIDEOS_TRABALHOS: VideoProduto[] = [
   { id: "roupas-bebe-video", tipo: "video", src: roupasVideo.url, miniatura: roupasCapa.url, alt: "Detalhes das roupinhas bordadas para bebês" },
 ];
-const videosPorProduto: Record<string, VideoProduto[]> = { "roupas-bebe": VIDEOS_TRABALHOS, "fraldas-safari": VIDEOS_FRALDAS, "toalha-batizado": [VIDEO_BATIZADO] };
+// Vídeos enviados em 30/11/2026, otimizados em public/videos/modelos com capa em public/images/modelos.
+const videoModelo = (id: string, alt: string): VideoProduto => ({ id, tipo: "video", src: `/videos/modelos/${id}.mp4`, miniatura: `/images/modelos/${id}-capa.webp`, alt });
+const VIDEOS_FRALDAS_NOVOS: VideoProduto[] = [
+  videoModelo("fraldas-nathanael-safari", "Fraldas Nathanael com girafa, leão e zebra bordados"),
+  videoModelo("fraldas-rael-safari", "Fraldas Rael com elefante, leão e girafa bordados"),
+  videoModelo("fraldas-saulo", "Fraldas Saulo com monograma S, cachorrinho e barrado chevron"),
+  videoModelo("fraldas-maria-elisa", "Fraldas Maria Elisa com gaiola, borboleta e flores"),
+  videoModelo("fraldas-luis-guilherme", "Fralda Luis Guilherme com dinossauro bordado"),
+];
+const VIDEOS_GIRAFINHAS: VideoProduto[] = [
+  videoModelo("naninha-girafa-maria-isis", "Naninha de girafinha com mantinha rosa e nome Maria Isis"),
+  videoModelo("naninha-girafa-davi", "Naninha de girafinha com mantinha amarela e nome Davi"),
+];
+const videosPorProduto: Record<string, VideoProduto[]> = {
+  "roupas-bebe": VIDEOS_TRABALHOS,
+  "fraldas-safari": [...VIDEOS_FRALDAS, ...VIDEOS_FRALDAS_NOVOS],
+  "toalha-batizado": [VIDEO_BATIZADO, videoModelo("toalha-batismo-joseph", "Toalha Meu Batismo Joseph com pomba e renda")],
+  "vela-batizado": [videoModelo("vela-batismo-detalhes", "Vela de batismo com laço de renda e fita prateada")],
+  "uniformes-fonoaudiologia": [videoModelo("jaleco-podologa-mirelly", "Jaleco bordado Mirelly Rodrigues Podóloga")],
+};
 const fotoNova = (src: string, miniatura: string, alt: string, arquivo: string): FotoProduto => ({ src, miniatura, alt, arquivo });
 const elefanteFoto = fotoNova(elefanteHeitor.url, elefanteHeitorMini.url, "Naninha verde de elefantinho com nome Heitor", "bicho1.jpeg");
 const novasFotos: Record<string, FotoProduto[]> = {
@@ -182,4 +201,5 @@ export const PRODUTOS: Produto[] = [
   ] },
   { id: "naninha-corujinha", nome: "Naninha corujinha", descricao: "Corujinha rosa com mantinha personalizada.", categoria: "naninhas", imagem: corujaLaura.url, miniatura: corujaLauraMini.url, enquadramento: "contain", fotos: [fotoNova(corujaLaura.url, corujaLauraMini.url, "Naninha rosa de corujinha com nome Laura", "bicho3.jpeg")] },
   { id: "kit-batizado", nome: "Kit de batizado", videos: [VIDEO_KIT], descricao: "Toalha bordada e vela com laço para o batizado.", categoria: "batizado", imagem: batizadoArtony.url, miniatura: batizadoArtonyMini.url, enquadramento: "contain", fotos: [fotoNova(batizadoArtony.url, batizadoArtonyMini.url, "Toalha de batizado Artony Miguel com pomba e vela decorada", "vela1.jpeg")] },
+  { id: "naninhas-girafinha", nome: "Naninhas de girafinha", videos: VIDEOS_GIRAFINHAS, descricao: "Girafinha com mantinha e nome bordado.", categoria: "naninhas", imagem: "/images/modelos/naninha-girafa-maria-isis-capa.webp", enquadramento: "contain" },
 ];

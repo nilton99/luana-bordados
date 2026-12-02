@@ -9,7 +9,7 @@ describe("Coleções de modelos", () => {
   });
   it("remove somente o primeiro vídeo de apresentação e preserva o de roupas", () => {
     expect(VIDEOS_TRABALHOS.map((v) => v.src.split("/").at(-1))).toEqual(["roupas-bebe-detalhes.mp4"]);
-    expect(PRODUTOS.flatMap(midiasDoProduto).filter((m) => m.tipo === "video")).toHaveLength(5);
+    expect(PRODUTOS.flatMap(midiasDoProduto).filter((m) => m.tipo === "video")).toHaveLength(15);
   });
   it("organiza as quatro naninhas em três produtos correspondentes", () => {
     const arquivos = PRODUTOS.filter((p) => p.categoria === "naninhas").flatMap((p) => p.fotos?.map((f) => f.arquivo) ?? []);
@@ -20,13 +20,13 @@ describe("Coleções de modelos", () => {
     const vela = PRODUTOS.find((p) => p.id === "vela-batizado");
     expect(vela).toBeDefined();
     if (!vela) throw new Error("Vela ausente");
-    expect(midiasDoProduto(vela)).toHaveLength(1);
+    expect(midiasDoProduto(vela).filter((m) => m.tipo === "foto")).toHaveLength(1);
   });
-  it("agrupa doze fotos (incluindo as da antiga biblioteca) e dois vídeos de fraldas no mesmo produto", () => {
+  it("agrupa doze fotos (incluindo as da antiga biblioteca) e sete vídeos de fraldas no mesmo produto", () => {
     const fraldas = PRODUTOS.find((p) => p.id === "fraldas-safari");
     if (!fraldas) throw new Error("Fraldas ausentes");
     expect(midiasDoProduto(fraldas).filter((m) => m.tipo === "foto")).toHaveLength(12);
-    expect(midiasDoProduto(fraldas).filter((m) => m.tipo === "video")).toHaveLength(2);
+    expect(midiasDoProduto(fraldas).filter((m) => m.tipo === "video")).toHaveLength(7);
   });
   it("preserva identificadores ao reorganizar fotos e elimina URLs repetidas", () => {
     const produto: Produto = { id: "teste", nome: "Teste", descricao: "", categoria: "toalhas", imagem: null, fotos: [{ src: "/a.jpg", alt: "A" }, { src: "/b.jpg", alt: "B" }, { src: "/a.jpg", alt: "A" }] };
