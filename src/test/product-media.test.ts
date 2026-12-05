@@ -43,6 +43,24 @@ describe("Coleções de modelos", () => {
     }
     expect(Object.values(esperado).flat()).toHaveLength(9);
   });
+  it("incorpora cinco fotos inéditas de 05/12/2026 sem duplicar os cinco reenvios", () => {
+    const esperado: Record<string, string[]> = {
+      "jogo-toalhas": [
+        "WhatsApp_Image_2026-11-24_at_00.32.51_1.jpeg",
+        "WhatsApp_Image_2026-11-24_at_00.32.51_3.jpeg",
+        "WhatsApp_Image_2026-11-24_at_00.32.51.jpeg",
+      ],
+      "toalha-banho": ["WhatsApp_Image_2026-11-24_at_00.32.51_2.jpeg"],
+      "toalha-batizado": ["WhatsApp_Image_2026-11-24_at_00.32.53_2.jpeg"],
+    };
+    for (const [produtoId, arquivos] of Object.entries(esperado)) {
+      const produto = PRODUTOS.find((p) => p.id === produtoId);
+      expect(produto?.fotos?.map((f) => f.arquivo)).toEqual(expect.arrayContaining(arquivos));
+    }
+    const midias = PRODUTOS.flatMap(midiasDoProduto);
+    expect(new Set(midias.map((m) => m.src)).size).toBe(midias.length);
+    expect(Object.values(esperado).flat()).toHaveLength(5);
+  });
   it("preserva identificadores ao reorganizar fotos e elimina URLs repetidas", () => {
     const produto: Produto = { id: "teste", nome: "Teste", descricao: "", categoria: "toalhas", imagem: null, fotos: [{ src: "/a.jpg", alt: "A" }, { src: "/b.jpg", alt: "B" }, { src: "/a.jpg", alt: "A" }] };
     const primeira = midiasDoProduto(produto);
