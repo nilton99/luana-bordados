@@ -8,5 +8,6 @@
 - [x] Incorporar e validar as nove fotografias enviadas em 02/12/2026 sem alterar o visual.
 - [x] Incorporar e validar cinco fotografias inéditas enviadas em 05/12/2026; oito reenvios não foram duplicados.
 - [x] Comparar as três fotografias complementares recebidas durante a validação — todas já cadastradas, sem duplicação.
+- [x] Corrigir o espaçamento vertical dos cards do catálogo e validar todas as categorias em computador, tablet e celular.
 - [ ] Desativar Lovable Cloud (tabelas e arquivos antigos) — aguarda decisão do proprietário após backup.
 - [ ] Depoimentos — aguardam avaliações reais.

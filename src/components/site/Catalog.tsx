@@ -25,9 +25,9 @@ function ProductCard({ produto, destaque, onAbrir }: { produto: Produto; destaqu
   const videos = midias.length - fotos;
   const fav = store.ehFavorito(produto.id, 0);
   return (
-    <article onPointerMove={inclinar} onPointerLeave={soltar} className={`tilt stitched group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card relief ${destaque ? "sm:col-span-2 lg:row-span-2" : ""}`}>
-      <div className={`relative overflow-hidden bg-secondary/60 ${destaque ? "aspect-[4/3] lg:aspect-auto lg:flex-1" : "aspect-[4/3]"}`}>
-        <button type="button" onClick={() => onAbrir()} aria-label={`Ver modelos de ${produto.nome}`} className="block h-full w-full focus-visible:outline-2 focus-visible:outline-primary">
+    <article onPointerMove={inclinar} onPointerLeave={soltar} className="tilt stitched group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card relief">
+      <div className={`relative min-h-0 flex-1 overflow-hidden bg-secondary/60 ${destaque ? "aspect-[4/3] lg:aspect-auto lg:basis-0" : "aspect-[4/3]"}`}>
+        <button type="button" onClick={() => onAbrir()} aria-label={`Ver modelos de ${produto.nome}`} className="absolute inset-0 block h-full w-full focus-visible:outline-2 focus-visible:outline-primary">
           <img src={destaque ? (produto.imagem ?? produto.miniatura ?? "") : (produto.miniatura ?? produto.imagem ?? "")} alt={produto.nome} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           <span className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-background/30 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         </button>
@@ -35,11 +35,11 @@ function ProductCard({ produto, destaque, onAbrir }: { produto: Produto; destaqu
         <Button variant="ghost" size="icon" aria-pressed={fav} aria-label={fav ? `Remover ${produto.nome} dos favoritos` : `Favoritar ${produto.nome}`} onClick={() => store.alternarFavorito(produto.id, 0)} className="absolute top-3 right-3 z-10 rounded-full bg-background/90 text-primary hover:bg-background"><Heart className={fav ? "fill-primary" : ""} /></Button>
         <span className="absolute right-4 bottom-4 flex items-center gap-2 rounded-full bg-background/90 px-3 py-1.5 text-xs text-primary"><Images className="h-3.5 w-3.5" />{fotos}{videos > 0 && <><Play className="ml-1 h-3.5 w-3.5" />{videos} {videos === 1 ? "vídeo" : "vídeos"}</>}</span>
       </div>
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex shrink-0 flex-col p-6">
         <p className="text-[11px] tracking-[0.2em] text-primary uppercase">{nomeDaCategoria(produto.categoria)}</p>
         <h3 className={`mt-1 font-display leading-tight text-walnut ${destaque ? "text-4xl" : "text-2xl"}`}>{produto.nome}</h3>
         <p className="mt-2 text-sm text-muted-foreground">{produto.descricao}</p>
-        <div className="mt-auto flex gap-2 pt-5">
+        <div className="mt-5 flex gap-2">
           <Button variant="outline" className="flex-1 rounded-full border-primary text-primary" onClick={() => onAbrir()}><Images />Ver modelos</Button>
           <Button className="flex-1 rounded-full" onClick={() => onAbrir(true)}><MessageCircle />Orçamento</Button>
         </div>

@@ -38,3 +38,4 @@ use the editor.
 - Use react-zoom-pan-pinch for image zoom/pan and single-pointer swipes only at base zoom, preserving pinch and cursor anchoring.
 - Videos use native visitor-initiated controls with preload none; pause other players on playback or gallery transitions to prevent simultaneous audio.
 - Decorative embroidery is CSS/SVG only (no 3D libraries) and must respect prefers-reduced-motion.
+- Catalog card text stays content-sized with actions directly after the description; only media absorbs Bento row height, so grid alignment never creates empty text space.
