@@ -4,8 +4,19 @@ Site estático (sem banco de dados, login ou painel) feito com React, TypeScript
 
 ## Rodar localmente
 
+Requer Node.js LTS, que já inclui o npm. Use `--legacy-peer-deps` na instalação para contornar uma falha do resolvedor do npm 11 com as dependências deste projeto. No PowerShell do Windows, use `npm.cmd` se o comando `npm` for bloqueado pela política de execução:
+
+```powershell
+npm.cmd install --legacy-peer-deps
+npm.cmd run dev      # http://localhost:8080
+npm.cmd run build    # versão de produção
+npm.cmd test         # testes do catálogo, WhatsApp e links
+```
+
+O Vite é uma dependência local do projeto: a instalação o coloca em `node_modules`. Inicie o servidor com `npm.cmd run dev` na pasta do projeto; não é necessário instalar o Vite globalmente. Em outros terminais, use `npm install --legacy-peer-deps`, `npm run dev`, `npm run build` e `npm test`.
+
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run dev      # http://localhost:8080
 npm run build    # versão de produção
 npm test         # testes do catálogo, WhatsApp e links
