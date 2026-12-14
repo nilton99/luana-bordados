@@ -192,8 +192,10 @@ export const PRODUTOS: Produto[] = [
   ...produtosExistentes.map((produto) => {
     // Inclui também as fotografias que estavam somente na antiga biblioteca online.
     const adicionais = [...(novasFotos[produto.id] ?? []), ...FOTOS_NOVAS.filter((f) => f.produto === produto.id).map(({ produto: _p, ...foto }) => foto)];
-    const fotos = adicionais.length ? [...(produto.fotos ?? (produto.imagem ? [{ src: produto.imagem, alt: produto.nome, ...(produto.miniatura ? { miniatura: produto.miniatura } : {}) }] : [])), ...adicionais] : produto.fotos;
-    return { ...produto, enquadramento: "contain" as const, ...(fotos ? { fotos } : {}), ...(videosPorProduto[produto.id] ? { videos: videosPorProduto[produto.id] } : {}) };
+    let fotos = adicionais.length ? [...(produto.fotos ?? (produto.imagem ? [{ src: produto.imagem, alt: produto.nome, ...(produto.miniatura ? { miniatura: produto.miniatura } : {}) }] : [])), ...adicionais] : produto.fotos;
+    const principal = produto.id === "uniformes-fonoaudiologia" ? fotos?.find((foto) => foto.arquivo === "WhatsApp_Image_2026-12-02_at_16.38.51.jpeg") : undefined;
+    if (principal && fotos) fotos = [principal, ...fotos.filter((foto) => foto !== principal)];
+    return { ...produto, ...(principal ? { imagem: principal.src, miniatura: principal.miniatura } : {}), enquadramento: "contain" as const, ...(fotos ? { fotos } : {}), ...(videosPorProduto[produto.id] ? { videos: videosPorProduto[produto.id] } : {}) };
   }),
   { id: "naninhas-ursinhos", nome: "Naninhas de ursinhos", descricao: "Ursinhos com mantinha e nome bordado.", categoria: "naninhas", imagem: ursaMaya.url, miniatura: ursaMayaMini.url, enquadramento: "contain", fotos: [
     fotoNova(ursaMaya.url, ursaMayaMini.url, "Naninha rosa com ursinha, laço e nome Maya", "bicho2.jpeg"),

@@ -9,5 +9,6 @@
 - [x] Incorporar e validar cinco fotografias inéditas enviadas em 05/12/2026; oito reenvios não foram duplicados.
 - [x] Comparar as três fotografias complementares recebidas durante a validação — todas já cadastradas, sem duplicação.
 - [x] Corrigir o espaçamento vertical dos cards do catálogo e validar todas as categorias em computador, tablet e celular.
+- [x] Girar a foto das fraldas safari verdes 90° anti-horário e colocar o jaleco Nossa Senhora primeiro; verificar catálogo e ampliação em computador e celular.
 - [ ] Desativar Lovable Cloud (tabelas e arquivos antigos) — aguarda decisão do proprietário após backup.
 - [ ] Depoimentos — aguardam avaliações reais.

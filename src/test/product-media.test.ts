@@ -1,8 +1,40 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { CATEGORIAS, PRODUTOS, VIDEOS_TRABALHOS, type Produto } from "@/data/site";
 import { midiasDoProduto } from "@/data/product-media";
 
 describe("Coleções de modelos", () => {
+  it("usa as versões giradas das fraldas verdes em ambas as visualizações, sem alterar seu identificador", () => {
+    const fraldas = PRODUTOS.find((p) => p.id === "fraldas-safari");
+    if (!fraldas) throw new Error("Fraldas ausentes");
+    const foto = midiasDoProduto(fraldas).find((m) => m.tipo === "foto" && m.arquivo === "WhatsApp_Image_2026-11-30_at_19.29.23_1.jpeg");
+    expect(foto?.src).toBe("/images/novidades/fraldas-safari-verde-orientada.webp");
+    expect(foto?.miniatura).toBe("/images/novidades/fraldas-safari-verde-orientada-mini.webp");
+    expect(foto?.id).toBe("fraldas-safari-WhatsApp_Image_2026-11-30_at_19.29.23_1.jpeg");
+    // The lossless WebP dimensions swap after a 90° rotation, with no resizing.
+    for (const [path, width, height] of [
+      ["/images/novidades/fraldas-safari-verde-orientada.webp", 1600, 1200],
+      ["/images/novidades/fraldas-safari-verde-orientada-mini.webp", 640, 480],
+    ] as const) {
+      const bytes = readFileSync(`public${path}`);
+      expect(bytes.toString("ascii", 12, 16)).toBe("VP8L");
+      const bits = bytes.readUInt32LE(21);
+      expect((bits & 0x3fff) + 1).toBe(width);
+      expect(((bits >>> 14) & 0x3fff) + 1).toBe(height);
+    }
+  });
+  it("coloca o jaleco Nossa Senhora primeiro no catálogo e galeria preservando a ordem das demais mídias", () => {
+    const uniforme = PRODUTOS.find((p) => p.id === "uniformes-fonoaudiologia");
+    if (!uniforme) throw new Error("Uniformes ausentes");
+    expect(uniforme.imagem).toBe("/images/novidades/jaleco-nossa-senhora.webp");
+    expect(uniforme.miniatura).toBe("/images/novidades/jaleco-nossa-senhora-mini.webp");
+    expect(midiasDoProduto(uniforme).map((m) => m.src)).toEqual([
+      "/images/novidades/jaleco-nossa-senhora.webp",
+      "/images/trabalhos/uniformes-fonoaudiologia.jpg",
+      "/images/novidades/uniformes-institucionais.webp",
+      "/videos/modelos/jaleco-podologa-mirelly.mp4",
+    ]);
+  });
   it("mantém seis categorias sem duplicar a categoria renomeada", () => {
     expect(CATEGORIAS.filter((c) => c.id !== "todos").map((c) => c.id)).toEqual(["toalhas", "bebe", "batizado", "naninhas", "encantadas", "profissionais"]);
     expect(CATEGORIAS.filter((c) => c.id === "encantadas")).toHaveLength(1);
